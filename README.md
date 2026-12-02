@@ -6,16 +6,18 @@ A tool- and stack-agnostic framework for building software with AI coding agents
 
 | File | What it is |
 | --- | --- |
+| [START-HERE.md](START-HERE.md) | Instructions the AI follows to set up a repository |
 | [ALM-Reference-Pack.md](ALM-Reference-Pack.md) | The framework: principles, roles, the cycle, phases, version control, agent setup, governance, optional modules, pitfalls |
-| [ALM-Setup-Kit.md](ALM-Setup-Kit.md) | Paste-ready prompts (new project, adopt in an existing project, plan a release, health check, tailored dashboard) and example files |
-| [templates/](templates/) | Copy-ready files: `AGENTS.md`, plan pack template, agent definitions, CI workflows |
+| [ALM-Setup-Kit.md](ALM-Setup-Kit.md) | How to give the pack to your AI, paste-ready prompts and example files |
+| [templates/](templates/) | Copy-ready files: `AGENTS.md`, plan pack, standard prompts, agent definitions, CI workflows |
 | [CHANGELOG.md](CHANGELOG.md) | Version history of this pack |
 
 ## Quick start
 
 1. Read the **Core principles** and **The cycle at a glance** in the reference pack (10 minutes).
-2. Open your project in your AI assistant's agent mode.
-3. Paste **Prompt 1** (new project) or **Prompt 2** (existing project) from the setup kit and fill in the angle-bracket fields.
+2. Copy the pack into your project as `.alm-setup/` (the setup kit has the commands).
+3. Open your project in your AI assistant's agent mode and paste: `Read .alm-setup/START-HERE.md and set up this repo.`
+4. Commit the files it creates with you, then delete `.alm-setup/`.
 
 ## Maintaining this pack
 

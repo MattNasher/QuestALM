@@ -1,6 +1,6 @@
 # AI-Assisted ALM Reference Pack
 
-Version 1.0 · 2026-12-02
+Version 1.1.0 (unreleased)
 
 ## Purpose and how to use this pack
 
@@ -16,7 +16,7 @@ This pack is a repeatable application lifecycle (ALM) for building software with
 - A small set of governance files that give every new AI session the same memory.
 - Optional modules (security review, dashboard, CI, team practices) to add when they earn their place.
 
-**How to use it:** read the principles and the cycle once. Then use the second doc, the [ALM Setup Kit](ALM-Setup-Kit.md), to start a new project or adapt an existing one: it holds paste-ready prompts and example agent files. Treat everything else here as a menu: adopt a part when you feel its absence.
+**How to use it:** read the principles and the cycle once. Then use the second doc, the [ALM Setup Kit](ALM-Setup-Kit.md), to start a new project or adapt an existing one: it explains how to give the pack to your AI and holds paste-ready prompts and example agent files. The AI starts from [START-HERE](START-HERE.md). Treat everything else here as a menu: adopt a part when you feel its absence.
 
 **Fit with existing guardrails:** where your organisation already has security, compliance or release controls, those win. This pack slots around them; it never replaces them.
 
@@ -96,7 +96,7 @@ Git is the safety net that lets you say yes to an agent quickly: every step is a
 
 | Thing | Convention | Why it helps |
 | --- | --- | --- |
-| Main branch | Always the working, released version | There is always a known-good version to return to |
+| Main branch (`main` here; use your repository's own name) | Always the working, released version | There is always a known-good version to return to |
 | Release branch | One per version, named `vX.Y/codename` | A release can be abandoned or paused without touching main |
 | Task branches | One per agent task, merged into the release branch | Parallel or experimental work can't break the release branch |
 | Commits | One per quest; the message says what works now, e.g. "Quest 4: user can reset their password" | History reads as a list of working features; any quest can be undone |
@@ -122,7 +122,7 @@ The principle is tool-neutral: **each agent task gets its own workspace and bran
 | Solo, one agent at a time (the default) | One branch per release in a single checkout; no worktrees needed | Any tool |
 | Two or more local agents in parallel | Git worktrees: `git worktree add ../<repo>-<task> -b task/<name>` gives a second folder on its own branch, sharing one repo | Any tool, any IDE; some assistants create them automatically |
 | Cloud development environments | One environment per task branch (e.g. a GitHub Codespace or a Microsoft Dev Box), which is isolated by design | Any tool that runs there |
-| Cloud coding agents | Assign an issue or task; the agent works in its own cloud environment and branch, then opens a draft PR (e.g. Copilot coding agent) | The hosting platform's agent |
+| Cloud coding agents | Assign an issue or task; the agent works in its own cloud environment and branch, then opens a draft PR (e.g. GitHub Copilot cloud agent) | The hosting platform's agent |
 
 **Shared single copies.** Some files must have one live version, e.g. the dashboard or decision log. Keep them on main and let only one role (usually the logger) edit them, always in the main checkout. Other workspaces read them but never edit them.
 
@@ -161,14 +161,14 @@ Four layers make any AI assistant behave the same way every session: instruction
 
 | Layer | GitHub Copilot (VS Code / Visual Studio / github.com) | Claude Code | Any other assistant |
 | --- | --- | --- | --- |
-| Shared rules | `AGENTS.md` (read by Copilot's coding agent) | `AGENTS.md` imported from `CLAUDE.md` | `AGENTS.md`, or paste the project brief |
-| Tool-specific rules | `.github/copilot-instructions.md`; path rules in `.github/instructions/*.instructions.md` | `CLAUDE.md` | The tool's rules or system-prompt file |
-| Specialist agents | Custom agents / chat modes in `.github/agents/` | Subagents in `.claude/agents/` | A saved prompt per role in `docs/agents/` |
-| Reusable prompts | Prompt files in `.github/prompts/*.prompt.md` | Slash commands or skills | A prompts section in the plan pack |
-| Isolated work | Copilot coding agent (own branch, draft PR), Codespaces | Git worktrees | Git worktrees or separate clones |
+| Shared rules | `AGENTS.md` (read by VS Code chat, the cloud agent and CLI). Visual Studio chat and github.com chat don't read it, so also use the file below | `AGENTS.md`, read directly by recent versions if there is no `CLAUDE.md`; otherwise add `@AGENTS.md` to `CLAUDE.md` | `AGENTS.md`, or paste the project brief |
+| Tool-specific rules | `.github/copilot-instructions.md`; path rules in `.github/instructions/**/*.instructions.md` | `CLAUDE.md` | The tool's rules or system-prompt file |
+| Specialist agents | Custom agents in `.github/agents/<name>.agent.md` | Subagents in `.claude/agents/<name>.md` | A saved prompt per role in `docs/agents/` |
+| Reusable prompts | Skills; prompt files (`.github/prompts/*.prompt.md`) are being phased out in VS Code | Slash commands or skills | `docs/prompts.md` |
+| Isolated work | Copilot cloud agent (own branch, draft PR), Codespaces | Git worktrees | Git worktrees or separate clones |
 | Automated checks | GitHub Actions or Azure Pipelines | Hooks + CI | CI |
 
-**Standard prompts** (keep them in the plan pack; full versions are in the ALM Setup Kit):
+**Standard prompts** (short forms; full versions are in the ALM Setup Kit and the project's `docs/prompts.md`):
 
 | Prompt | Use |
 | --- | --- |
@@ -211,7 +211,7 @@ Add these when they earn their place; skip any that your organisation's existing
 
 ## Starter kit
 
-The minimum set of files for a new repository; the ALM Setup Kit's start-up prompt creates them for you, and also has example agent files. Ready-to-copy versions are in [`templates/`](templates/).
+The minimum set of files for a new repository; START-HERE has the AI create them with you, and the ALM Setup Kit has example agent files. Ready-to-copy versions are in [`templates/`](templates/).
 
 **Repo layout** (core files first; bracketed items are optional or tool-specific)
 
@@ -222,7 +222,8 @@ CHANGELOG.md
 PARKING_LOT.md
 .gitignore                secrets, local data, environments
 docs/<project>-v1-pack.md the plan pack
-docs/decisions.md         decision log (or a section of the plan pack)
+docs/prompts.md           standard prompts
+docs/decisions.md         decision log
 docs/agents/              plain-text agent definitions (logger, reviewers)
 tests/
 tools/                    backup, dry-run migration, checks

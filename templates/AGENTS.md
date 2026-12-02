@@ -1,10 +1,13 @@
 # Instructions for AI agents
 
+ALM pack version: <version>
+
 ## How we work
 - Work in quests. Each quest has a "done when" in the plan pack (docs/<project>-v<N>-pack.md). Stop there.
 - Give one small step at a time. Choose sensible defaults and state each in one line.
 - Don't refactor code unrelated to the current quest.
 - New ideas go in PARKING_LOT.md, not into the code.
+- Standard prompts are in docs/prompts.md.
 
 ## After each quest
 - Run the tests; all must pass.

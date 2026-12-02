@@ -1,6 +1,8 @@
 trigger:
   branches:
     include: ['*']
+# pr works for GitHub and Bitbucket Cloud repositories only. For Azure Repos,
+# remove it and add a build validation branch policy instead.
 pr:
   branches:
     include: ['*']
@@ -8,6 +10,6 @@ pool:
   vmImage: windows-latest
 steps:
   - checkout: self
-  # <setup>: e.g. UseDotNet@2, NodeTool@0, UsePythonVersion@0
+  # <setup>: e.g. UseDotNet@2, UseNode@1, UsePythonVersion@0
   - script: <test command>
     displayName: Run tests

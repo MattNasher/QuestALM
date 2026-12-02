@@ -5,9 +5,8 @@
 ## The idea
 <What it is, who it is for, the problem it solves.>
 
-## Decisions (agreed)
-<!-- One line each, dated, and who decided: "PO decided" or "agent default, change any time". -->
-- YYYY-MM-DD · <area> · <decision> (<who>)
+## Decisions
+Logged in [decisions.md](decisions.md). That file is the only decision log.
 
 ## Part A: Project brief (give to every new AI session first)
 ```text
@@ -26,7 +25,7 @@ Current state: <version, what works>.
 ## Part C: Quests (30-60 min each, each ends with something visible)
 | # | Quest | Done when |
 |---|-------|-----------|
-| 0 | Branch, backup, housekeeping | Branch exists, backup verified, docs match |
+| 0 | Branch, backup (if there is data), housekeeping | Branch exists, backup verified if there is data, docs match |
 | 1 | Test baseline | Tests pass on current code |
 | ... | ... | ... |
 | MILESTONE | Use it for a few days, park annoyances | PO confirms "used it" or records a waiver |
@@ -39,10 +38,7 @@ Current state: <version, what works>.
 - <decision>: default <...>
 
 ## Part F: Prompts
-- **Start a quest:** "Quest N: name. Only this step. Stop at done-when. Choose defaults and tell me in one line. Remind me to commit."
-- **It broke:** "Exact error: ... Smallest fix only. Don't refactor anything else."
-- **Park an idea:** "Add this to the parking lot under the right release, then return me to Quest N."
-- **Wrap a session:** "Summarise in 5 lines: what works, next quest, what to remember. Then the commit message."
+See [prompts.md](prompts.md): Start a quest, It broke, Park an idea, Wrap a session, Plan a release, Health check.
 
 ## Part G: Rules
 - One quest per sitting. Stop at "done when".
