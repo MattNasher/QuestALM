@@ -53,7 +53,7 @@ DO THIS, ONE STEP AT A TIME, SHOWING ME EACH FILE BEFORE YOU CREATE IT:
 
 ## Prompt 2: Adopt in an existing project
 
-Use on a project that already has code and its own habits; it reviews first and changes nothing until you approve each step.
+Use on a project that already has code and its own ways of working; it reviews first and changes nothing until you approve each step.
 
 ```text
 I want to move this existing project to an AI-assisted ALM process: small quests with a "done when", a plan pack in the repo, a parking lot, a changelog, a decision log, clear agent rules, and Git as the safety net. Keep what already works.

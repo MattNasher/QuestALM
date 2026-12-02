@@ -99,7 +99,7 @@ Git is the safety net that lets you say yes to an agent quickly: every step is a
 | Main branch | Always the working, released version | There is always a known-good version to return to |
 | Release branch | One per version, named `vX.Y/codename` | A release can be abandoned or paused without touching main |
 | Task branches | One per agent task, merged into the release branch | Parallel or experimental work can't break the release branch |
-| Commits | One per quest; the message says what works now, e.g. "Quest 4: user can tick a habit offline" | History reads as a list of working features; any quest can be undone |
+| Commits | One per quest; the message says what works now, e.g. "Quest 4: user can reset their password" | History reads as a list of working features; any quest can be undone |
 | Other commits | Prefixed by area: "Plan: …", "Changelog: …", "Parking lot: …" | Planning changes are easy to find and review |
 | Tags | Semantic version on main after merge (`v1.2.0`, patch `v1.2.1`) | Every release can be checked out and rebuilt |
 | Merge rule | Merge when it works AND the owner has used it, or the owner waives testing, accepting it may not be what they expected, so development can continue. Record the waiver in the decision log | Keeps quality honest without blocking momentum |

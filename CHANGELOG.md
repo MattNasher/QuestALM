@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+### Changed
+- Replaced two project-specific example phrases with generic ones in the pack and the kit.
 
 ## [1.0.0] - 2026-12-02
 ### Added
