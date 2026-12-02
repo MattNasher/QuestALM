@@ -1,0 +1,13 @@
+trigger:
+  branches:
+    include: ['*']
+pr:
+  branches:
+    include: ['*']
+pool:
+  vmImage: windows-latest
+steps:
+  - checkout: self
+  # <setup>: e.g. UseDotNet@2, NodeTool@0, UsePythonVersion@0
+  - script: <test command>
+    displayName: Run tests

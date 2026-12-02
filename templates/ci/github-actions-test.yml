@@ -1,0 +1,11 @@
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest   # or windows-latest for .NET Framework projects
+    steps:
+      - uses: actions/checkout@v4
+      # <setup>: e.g. actions/setup-dotnet, actions/setup-node, actions/setup-python
+      - run: <test command>
