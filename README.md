@@ -19,6 +19,3 @@ A tool- and stack-agnostic framework for building software with AI coding agents
 3. Open your project in your AI assistant's agent mode and paste: `Read .alm-setup/START-HERE.md and set up this repo.`
 4. Commit the files it creates with you, then delete `.alm-setup/`.
 
-## Maintaining this pack
-
-This repo follows its own process: changes are listed in `CHANGELOG.md` under `Unreleased`, and versions are tagged `vX.Y.Z`. Keep both main documents free of references to any specific project, person or organisation; project-specific notes belong in that project's own repository.
